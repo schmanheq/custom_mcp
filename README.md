@@ -1,2 +1,1 @@
-Notes on custom MCP server:
-    - primarily for student purposes
+RUN uv run python src/custom_mcp/client.py
