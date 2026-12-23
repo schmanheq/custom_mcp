@@ -43,7 +43,10 @@ def recursive_child_search(path: Path) -> dict:
     return content
 
 #TODO: Maybe moodle-dl --init directory-path (The directory where the fetched course material sit) should be passed as an argument or set as an environment variable?
-@mcp.tool()
+@mcp.tool(
+    name="fetch_courses",
+    description="Fetches all courses from a base directory. "
+)
 def fetch_courses()->list[dict[str, str]]:
     target_dir = Path.cwd()/"course_data"
     raw = subprocess.run(
@@ -58,13 +61,19 @@ def fetch_courses()->list[dict[str, str]]:
     return courses
 
 #TODO: Maybe base_dir(The directory where the fetched course material sit) should be set as a environment variable?
-@mcp.tool()
+@mcp.tool(
+    name="fetch_course_material",
+    description="Fetches all documents from a given course_name. It returns a dictionary, which key's consist of the parent and values are lists of the documents/subdirectories."
+)
 def fetch_course_material(course_name: str, base_dir: Path = Path("course_data")) -> dict:
     course_path = base_dir / course_name
     return recursive_child_search(course_path)
 
 #TODO: Maybe base_dir(The directory where the fetched course material sit) should be set as a environment variable?
-@mcp.tool()
+@mcp.tool(
+    name="read_document",
+    description="Extracts PDF's content and returns as Markdown"
+)
 def read_document(file_path:str, base_dir:Path=Path("course_data")):
     if file_path.split('.')[-1] !="pdf":
         return "" 

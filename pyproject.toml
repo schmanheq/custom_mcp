@@ -9,9 +9,11 @@ authors = [
 requires-python = ">=3.11,<3.15"
 dependencies = [
     "asyncio>=4.0.0",
+    "google-genai>=3.8.0",
     "mcp[cli]>=2.3.0",
     "moodle-dl>=2.3.13",
     "pymupdf>=2.2",
+    "python-dotenv>=1.2.4",
 ]
 
 [project.scripts]
